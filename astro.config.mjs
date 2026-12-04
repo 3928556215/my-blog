@@ -56,7 +56,6 @@ export default defineConfig({
 	fonts: customFontsEnabled
 		? [
 				{
-					// 彻底解决联网下载报错，把代码字体也指向本地文件
 					name: "JetBrains Mono",
 					cssVariable: "--font-jetbrains-mono",
 					provider: fontProviders.local(),
@@ -73,13 +72,14 @@ export default defineConfig({
 					optimizedFallbacks: false,
 				},
 				{
-					name: "ZenMaruGothic-Medium",
+					// ⚠️ 已将全局正文字体换成了你指定的 DF 字体
+					name: "DFPOPCorn-W12", 
 					cssVariable: "--font-body",
 					provider: fontProviders.local(),
 					options: {
 						variants: [
 							{
-								src: ["./src/assets/fonts/ZenMaruGothic-Medium.woff2"],
+								src: ["./src/assets/fonts/DFPOPCorn-W12-WINP-RKSJ-H.ttf"], // 👈 修改这里
 								weight: "500",
 								style: "normal",
 							},
